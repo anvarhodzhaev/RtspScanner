@@ -1,0 +1,38 @@
+<UserControl x:Class="RtspScanner.Views.PreviewPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:vlc="clr-namespace:LibVLCSharp.WPF;assembly=LibVLCSharp.WPF">
+
+    <materialDesign:Card Padding="12">
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Предпросмотр" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+
+            <!-- Controls -->
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                <TextBox Text="{Binding CurrentUrl, Mode=OneWay}" IsReadOnly="True"
+                         materialDesign:HintAssist.Hint="RTSP URL"
+                         materialDesign:HintAssist.IsFloating="True"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         FontSize="11" Margin="0,0,0,8"/>
+
+                <TextBlock Text="{Binding StatusText}"
+                           Foreground="{DynamicResource MaterialDesignBodyLight}"
+                           FontSize="12" Margin="0,0,0,8"/>
+
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Стоп" Command="{Binding StopStreamCommand}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                            materialDesign:ButtonAssist.CornerRadius="4"
+                            Margin="0,0,8,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Video -->
+            <Border Background="#1a1a2e" CornerRadius="4">
+                <vlc:VideoView x:Name="VideoView" MediaPlayer="{Binding MediaPlayer}"
+                               MinHeight="250"/>
+            </Border>
+        </DockPanel>
+    </materialDesign:Card>
+</UserControl>

@@ -1,0 +1,31 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.sln.docstates
+
+## NuGet
+**/packages/
+*.nupkg
+
+## Build
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Misc
+dotnet-install.ps1

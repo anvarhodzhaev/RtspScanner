@@ -1,0 +1,72 @@
+<UserControl x:Class="RtspScanner.Views.ScanSettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+
+    <materialDesign:Card Padding="12">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Настройки сканирования" FontSize="16" FontWeight="Bold" Margin="0,0,0,16"/>
+
+                <!-- IP Range -->
+                <TextBox materialDesign:HintAssist.Hint="IP диапазон"
+                         materialDesign:HintAssist.IsFloating="True"
+                         Text="{Binding IpRange, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Margin="0,0,0,12"/>
+
+                <!-- Ports -->
+                <TextBox materialDesign:HintAssist.Hint="Порты (через запятую)"
+                         materialDesign:HintAssist.IsFloating="True"
+                         Text="{Binding Ports, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Margin="0,0,0,16"/>
+
+                <!-- Concurrency -->
+                <TextBlock Text="Параллельных соединений" Foreground="{DynamicResource MaterialDesignBodyLight}" FontSize="12"/>
+                <DockPanel Margin="0,4,0,12">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding MaxConcurrency}" Width="40" TextAlignment="Right" VerticalAlignment="Center"/>
+                    <Slider Value="{Binding MaxConcurrency}" Minimum="16" Maximum="512"
+                            TickFrequency="16" IsSnapToTickEnabled="True"/>
+                </DockPanel>
+
+                <!-- TCP Timeout -->
+                <TextBlock Text="TCP таймаут (мс)" Foreground="{DynamicResource MaterialDesignBodyLight}" FontSize="12"/>
+                <DockPanel Margin="0,4,0,12">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding TcpTimeout}" Width="50" TextAlignment="Right" VerticalAlignment="Center"/>
+                    <Slider Value="{Binding TcpTimeout}" Minimum="500" Maximum="5000"
+                            TickFrequency="100" IsSnapToTickEnabled="True"/>
+                </DockPanel>
+
+                <!-- RTSP Timeout -->
+                <TextBlock Text="RTSP таймаут (мс)" Foreground="{DynamicResource MaterialDesignBodyLight}" FontSize="12"/>
+                <DockPanel Margin="0,4,0,12">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding RtspTimeout}" Width="50" TextAlignment="Right" VerticalAlignment="Center"/>
+                    <Slider Value="{Binding RtspTimeout}" Minimum="1000" Maximum="10000"
+                            TickFrequency="500" IsSnapToTickEnabled="True"/>
+                </DockPanel>
+
+                <!-- Probe all paths -->
+                <CheckBox Content="Проверять все известные пути"
+                          IsChecked="{Binding ProbeAllPaths}"
+                          Margin="0,0,0,16"/>
+
+                <Separator Margin="0,0,0,16"/>
+
+                <!-- Credentials -->
+                <TextBlock Text="Авторизация (опционально)" FontSize="14" FontWeight="Medium" Margin="0,0,0,8"/>
+
+                <TextBox materialDesign:HintAssist.Hint="Логин"
+                         materialDesign:HintAssist.IsFloating="True"
+                         Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Margin="0,0,0,8"/>
+
+                <PasswordBox materialDesign:HintAssist.Hint="Пароль"
+                             materialDesign:HintAssist.IsFloating="True"
+                             materialDesign:PasswordBoxAssist.Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource MaterialDesignOutlinedPasswordBox}"/>
+            </StackPanel>
+        </ScrollViewer>
+    </materialDesign:Card>
+</UserControl>
